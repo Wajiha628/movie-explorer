@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Explorer</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Application JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" id="homeLink">
+                Movie Explorer
+            </a>
+
+            <nav aria-label="Main navigation">
+                <button type="button" id="discoverNav" class="nav-button active">
+                    Discover
+                </button>
+
+                <button type="button" id="watchlistNav" class="nav-button">
+                    My Watchlist
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Discovery View -->
+        <section id="discoveryView">
+
+            <div class="hero">
+                <h1>Find Your Next Favorite Movie</h1>
+
+                <p>
+                    Discover movies, explore different genres,
+                    and find something worth watching.
+                </p>
+
+                <!-- Movie Search -->
+                <form id="searchForm">
+                    <label for="searchInput" class="visually-hidden">
+                        Search for a movie
+                    </label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search for movies..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" id="searchButton">
+                        Search
+                    </button>
+                </form>
+            </div>
+
+            <!-- Movie Discovery Controls -->
+            <section class="movie-section" aria-labelledby="movieSectionTitle">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="movieSectionTitle">Popular Movies</h2>
+                        <p>Explore movies that people are watching.</p>
+                    </div>
+                </div>
+
+                <!-- Filters and Sorting -->
+                <div class="movie-controls">
+
+                    <div class="control-group">
+                        <label for="genreFilter">Filter by Genre</label>
+
+                        <select id="genreFilter">
+                            <option value="">All Genres</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="sortFilter">Sort Movies</label>
+
+                        <select id="sortFilter">
+                            <option value="popularity.desc">Most Popular</option>
+                            <option value="vote_average.desc">Highest Rated</option>
+                            <option value="primary_release_date.desc">Newest First</option>
+                            <option value="primary_release_date.asc">Oldest First</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Loading and Error Messages -->
+                <div
+                    id="loadingMessage"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                >
+                    Loading movies...
+                </div>
+
+                <div
+                    id="errorMessage"
+                    class="status-message error-message"
+                    role="alert"
+                    hidden
+                ></div>
+
+                <!-- Movie Results -->
+                <div
+                    id="movieGrid"
+                    class="movie-grid"
+                    aria-label="Movie results"
+                    aria-busy="false"
+                >
+                </div>
+
+                <p
+                    id="resultsAnnouncement"
+                    class="visually-hidden"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+                    <!-- Movie cards will be added here using JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <button type="button" id="previousButton" disabled>
+                        Previous
+                    </button>
+
+                    <span id="pageNumber" aria-live="polite">
+                        Page 1
+                    </span>
+
+                    <button type="button" id="nextButton">
+                        Next
+                    </button>
+                </div>
+
+            </section>
+        </section>
+
+        <!-- Movie Details View -->
+        <section id="detailsView" hidden>
+
+            <button type="button" id="backButton" class="back-button">
+                &larr; Back to Movies
+            </button>
+
+            <div id="movieDetails">
+                <!-- Selected movie details will appear here -->
+            </div>
+
+        </section>
+
+        <!-- Watchlist View -->
+        <section id="watchlistView" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h1>My Watchlist</h1>
+                    <p>Keep track of movies you want to watch.</p>
+                </div>
+            </div>
+
+            <div
+                id="watchlistGrid"
+                class="movie-grid"
+                aria-label="Saved movies"
+            >
+                <!-- Saved movies will appear here -->
+            </div>
+
+            <p id="emptyWatchlist" class="empty-message" hidden>
+                Your watchlist is empty. Find a movie and add it here!
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>IT 4403 Project | Fall 2026</p>
+        <p>Movie Explorer | Powered by TMDB</p>
+    </footer>
+
+</body>
+</html>
